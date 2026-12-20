@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b2d" />
+  <meta name="description" content="Vishv Book Publication — Work From Home Handwriting Project. Simple handwriting work you can complete at your own pace." />
+  <title>Work From Home | Handwriting Project — Vishv Book Publication</title>
+
+  <style>
+    :root {
+      --green-950: #03291f;
+      --green-900: #063629;
+      --green-800: #0a4635;
+      --gold: #e6b64e;
+      --gold-light: #f8df9a;
+      --cream: #fff8e9;
+      --muted: #c6d5cc;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 30px 16px;
+      color: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(35, 111, 78, .35), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(190, 139, 45, .08), transparent 42%),
+        linear-gradient(135deg, #064331 0%, #032d23 55%, #02271e 100%);
+    }
+
+    .page-shell {
+      width: min(100%, 510px);
+      position: relative;
+      padding: 1px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(235, 194, 103, .62), rgba(235, 194, 103, .12) 45%, rgba(235, 194, 103, .42));
+      box-shadow: 0 28px 90px rgba(0, 0, 0, .36), 0 0 55px rgba(224, 174, 76, .08);
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 33px;
+      padding: 34px 28px 27px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(37, 104, 73, .26), transparent 36%),
+        linear-gradient(160deg, rgba(7, 57, 42, .98), rgba(2, 39, 29, .99));
+      border: 1px solid rgba(248, 220, 151, .17);
+    }
+
+    .card::before, .card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border: 1px solid rgba(225, 184, 91, .10);
+      border-radius: 50%;
+      width: 310px;
+      height: 310px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .card::before { top: -245px; }
+    .card::after { bottom: -285px; width: 380px; height: 380px; }
+
+    .content { position: relative; z-index: 1; }
+    .logo-wrap {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 20px;
+      padding: 6px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f8e2a0, #b98a32 48%, #fff0bd);
+      box-shadow: 0 0 0 5px rgba(222, 177, 78, .10), 0 0 32px rgba(226, 181, 76, .22);
+    }
+    .logo-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #092f25;
+      background: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .31em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(35px, 8vw, 49px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      color: #fffaf0;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .16);
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--gold-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 7vw, 43px);
+      font-style: italic;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 22px auto 17px;
+      color: var(--gold);
+    }
+    .ornament span { width: 39px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .ornament span:last-child { transform: rotate(180deg); }
+    .ornament i { width: 7px; height: 7px; display: block; background: var(--gold); transform: rotate(45deg); }
+
+    .description {
+      max-width: 390px;
+      margin: 0 auto;
+      color: #d1ddd5;
+      font-size: 15px;
+      line-height: 1.75;
+      font-weight: 400;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 25px 0 28px;
+    }
+    .feature {
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 5px;
+      border: 1px solid rgba(224, 184, 91, .28);
+      border-radius: 23px;
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+      color: #fff8e8;
+      font-size: 11px;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+    .feature svg {
+      width: 21px;
+      height: 21px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cta {
+      width: 100%;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      border: 1px solid rgba(255, 239, 185, .7);
+      border-radius: 999px;
+      color: #183426;
+      background: linear-gradient(105deg, #f8dfa0 0%, #e8b74f 54%, #d99a35 100%);
+      box-shadow: 0 9px 25px rgba(216, 164, 60, .22), inset 0 1px 0 rgba(255,255,255,.55);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .005em;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 13px 30px rgba(216, 164, 60, .30), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .cta:active { transform: translateY(0); }
+    .cta:focus-visible { outline: 3px solid #fff4cb; outline-offset: 4px; }
+    .cta svg { width: 22px; height: 22px; flex: 0 0 auto; }
+
+    .trust {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin: 17px 0 0;
+      color: #c6d4ca;
+      font-size: 12px;
+    }
+    .trust svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 1.7; }
+
+    @media (max-width: 390px) {
+      .card { padding: 28px 18px 23px; }
+      .logo-wrap { width: 112px; height: 112px; }
+      .features { gap: 7px; }
+      .feature { font-size: 10px; border-radius: 18px; }
+      .cta { font-size: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card" aria-labelledby="page-title">
+      <div class="content">
+        <div class="logo-wrap">
+          <img
+            src="https://pukhrajj-24361.lovable.app/__l5e/assets-v1/5d455f4d-49b8-40db-b4a5-e5fc0616909c/vishv-logo.jpeg"
+            alt="Vishv Book Publication logo"
+          />
+        </div>
+
+        <p class="eyebrow">Exclusively for women</p>
+        <h1 id="page-title">Work From Home</h1>
+        <p class="subtitle">Handwriting Project</p>
+
+        <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+
+        <p class="description">
+          Simple, genuine handwriting work you can complete<br class="desktop-break" />
+          at your own pace, from the comfort of your home.
+        </p>
+
+        <div class="features" aria-label="Project highlights">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 20z"/><path d="M9 21.5v-8h6v8"/></svg>
+            <span>Work From Home</span>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z"/><path d="m14.5 6.8 3 3"/></svg>
+            <span>Simple Writing</span>
+          </div>
+          <div class="feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>100% Genuine</span>
+          </div>
+        </div>
+
+        <!--
+          PIXEL SETUP:
+          This CTA has the stable ID "telegram-join-btn".
+          Add your Meta Pixel base code in the <head>, then configure the
+          button-click event manually in Events Manager / Google Tag Manager.
+          No pixel, analytics, tracking script, or event call is installed here.
+        -->
+        <a
+          class="cta"
+          id="telegram-join-btn"
+          data-pixel-event="Lead"
+          href="https://t.me/+qAHHPiM85pswYjM1"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Join Vishv Book Publication Telegram channel"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m21.5 3-3.2 18-6.2-5.1-3.3 3.2.5-6.2L19 5.1 7.4 12.2 2.5 10.5 21.5 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Join Telegram Channel</span>
+        </a>
+
+        <p class="trust">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span>Safe &amp; Secure</span>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
